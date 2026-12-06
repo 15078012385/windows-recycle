@@ -8,23 +8,15 @@
 
 ## 安装与使用
 
-1. 从 **Releases** 下载 `RecycleShredder-v1.0.0-win-x64.zip`，完整解压到一个固定的、当前用户可写的文件夹。
-2. 在解压目录打开 PowerShell，运行下方命令。安装脚本会保存当前回收站图标配置，设置空仓和满仓图标，启动程序，并添加当前用户的登录启动快捷方式。
-3. 把一个普通文件拖到桌面上的回收站图标并松手。需要恢复时，双击回收站，使用 Windows 的“还原”。
+1. [下载 Windows x64 安装程序](https://github.com/15078012385/windows-recycle/releases/download/v1.0.1/RecycleShredder-Setup-v1.0.1-win-x64.exe)。
+2. 双击下载的 EXE，按向导完成安装。程序会自动设置回收站图标、启动碎纸特效，并随当前用户登录自动运行。
+3. 将文件拖到桌面回收站即可体验。要找回文件，双击回收站并选择“还原”。
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-```
-
-脚本的执行策略参数仅影响本次 PowerShell 进程。运行环境为 Windows x64、Explorer 桌面和 .NET Framework 4.x。安装目录需要保留，因为 Windows 从中读取图标和启动程序。
+运行环境为 Windows x64、Explorer 桌面和 .NET Framework 4.x。安装仅对当前 Windows 用户生效。
 
 ## 卸载
 
-在同一目录运行下方命令。脚本会停止本目录的进程，移除对应的自启快捷方式，并恢复安装前保存的图标配置。随后可以删除解压目录。
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
-```
+在开始菜单打开“桌面回收站碎纸机 → 卸载碎纸特效”，或在 Windows 设置的“已安装的应用”中卸载。卸载会移除自启并恢复安装前保存的回收站图标。
 
 ## 工作原理与适用范围
 
@@ -41,7 +33,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-构建脚本调用系统的 .NET Framework 4.x C# 编译器，将 EXE、两枚图标、安装与卸载脚本、说明和许可证放入 `dist\`。构建使用仓库内的资源，无需下载 NuGet 包。进入 `dist\` 后即可按上文安装。
+构建脚本调用系统的 .NET Framework 4.x C# 编译器，将 EXE、两枚图标、安装与卸载脚本、说明和许可证放入 `dist\`。构建使用仓库内的资源，无需下载 NuGet 包。要生成图形安装程序，请安装 Inno Setup 6，在仓库根目录运行 `ISCC.exe setup.iss`。生成的安装包也位于 `dist\`。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -53,3 +45,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ## 许可
 
 项目代码、原创图标、合成音效和演示 GIF 采用 [MIT 许可证](LICENSE)。欢迎使用、修改及再发布，分发时请保留版权与许可声明。
+
